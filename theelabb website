@@ -1,0 +1,984 @@
+<!doctype html> <!-- Declares the document type as HTML5 -->
+<html lang="en" class="h-full"> <!-- Root element with English language and full height class -->
+ <head> <!-- Head section containing metadata -->
+  <meta charset="UTF-8"> <!-- Sets character encoding to UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configures viewport for responsive design -->
+  <title>Thee Labb | Premier Music Agency</title> <!-- Page title displayed in browser tab -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script> <!-- Loads Tailwind CSS framework from CDN -->
+  <script src="/_sdk/element_sdk.js"></script> <!-- Loads custom element SDK script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Preconnects to Google Fonts for faster loading -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Preconnects to Google Fonts static resources -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"> <!-- Loads Bebas Neue and Inter fonts from Google Fonts -->
+  <script> <!-- Inline script for Tailwind configuration -->
+    tailwind.config = { <!-- Configures Tailwind CSS settings -->
+      theme: { <!-- Theme customization object -->
+        extend: { <!-- Extends default theme -->
+          colors: { <!-- Custom color definitions -->
+            'electric': '#00D4FF', <!-- Defines electric color -->
+            'electric-dark': '#00A8CC', <!-- Defines darker electric color -->
+            'dark': '#0A0A0A', <!-- Defines dark background color -->
+            'dark-surface': '#141414', <!-- Defines dark surface color -->
+            'dark-card': '#1A1A1A' <!-- Defines dark card color -->
+          }, <!-- End of colors object -->
+          fontFamily: { <!-- Custom font family definitions -->
+            'display': ['Bebas Neue', 'sans-serif'], <!-- Display font family -->
+            'body': ['Inter', 'sans-serif'] <!-- Body font family -->
+          } <!-- End of fontFamily object -->
+        } <!-- End of extend object -->
+      } <!-- End of theme object -->
+    } <!-- End of tailwind.config object -->
+  </script> <!-- End of inline script -->
+  <style> <!-- Inline styles for custom CSS -->
+    html, body { height: 100%; } /* Sets full height for html and body */
+    
+    .nav-link { /* Styles for navigation links */
+      position: relative; /* Positions the link relatively for pseudo-element */
+    }
+    
+    .nav-link::after { /* Pseudo-element for underline effect */
+      content: ''; /* Empty content for the underline */
+      position: absolute; /* Positions absolutely within the link */
+      bottom: -4px; /* Positions the underline 4px below the link */
+      left: 0; /* Aligns to the left */
+      width: 0; /* Starts with zero width */
+      height: 2px; /* Sets height of the underline */
+      background: #00D4FF; /* Electric blue background color */
+      transition: width 0.3s ease; /* Smooth width transition */
+    }
+    
+    .nav-link:hover::after, /* On hover */
+    .nav-link.active::after { /* Or when active */
+      width: 100%;
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+    }
+    
+    .artist-card {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .artist-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+      z-index: 1;
+    }
+    
+    .artist-info {
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+    
+    .artist-card:hover .artist-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .btn-electric {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-electric::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-electric:hover::before {
+      left: 100%;
+    }
+    
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s infinite;
+    }
+    
+    .gradient-border {
+      position: relative;
+    }
+    
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      background: linear-gradient(135deg, #00D4FF, transparent, #00D4FF);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      border-radius: inherit;
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #00D4FF;
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-dark text-white font-body overflow-auto">
+  <div class="min-h-full w-full flex flex-col">
+   <!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-lg border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+     <div class="flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2" onclick="navigateTo('home')">
+       <div class="w-10 h-10 bg-electric rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-dark" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+       </div><span class="font-display text-2xl tracking-wider">THEE LABB</span> </a>
+      <div class="hidden md:flex items-center gap-8">
+       <button class="nav-link text-sm font-medium tracking-wide uppercase active" data-page="home" onclick="navigateTo('home')">Home</button> <button class="nav-link text-sm font-medium tracking-wide uppercase" data-page="services" onclick="navigateTo('services')">Services</button> <button class="nav-link text-sm font-medium tracking-wide uppercase" data-page="roster" onclick="navigateTo('roster')">Roster</button> <button class="nav-link text-sm font-medium tracking-wide uppercase" data-page="login" onclick="navigateTo('roster')">Login</button> <button class="nav-link text-sm font-medium tracking-wide uppercase" data-page="contact" onclick="navigateTo('contact')">Contact</button>
+      </div><button class="md:hidden text-white" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10 pt-4">
+      <div class="flex flex-col gap-4">
+       <button class="text-left text-sm font-medium tracking-wide uppercase text-electric" onclick="navigateTo('home'); toggleMobileMenu()">Home</button> <button class="text-left text-sm font-medium tracking-wide uppercase" onclick="navigateTo('services'); toggleMobileMenu()">Services</button> <button class="text-left text-sm font-medium tracking-wide uppercase" onclick="navigateTo('roster'); toggleMobileMenu()">Roster</button> <button class="text-left text-sm font-medium tracking-wide uppercase" onclick="navigateTo('roster'); toggleMobileMenu()">Login</button> <button class="text-left text-sm font-medium tracking-wide uppercase" onclick="navigateTo('contact'); toggleMobileMenu()">Contact</button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 pt-20 w-full">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+     <!-- Hero Section -->
+     <section class="relative min-h-[600px] flex items-center justify-center overflow-hidden">
+      <!-- Animated Background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-dark via-dark-surface to-dark">
+       <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-electric/10 rounded-full blur-3xl animate-pulse"></div>
+       <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-electric/5 rounded-full blur-2xl animate-pulse" style="animation-delay: 1s"></div>
+      </div><!-- Grid Pattern -->
+      <div class="absolute inset-0 opacity-5">
+       <div class="h-full w-full" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+      </div>
+      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+       <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-8">
+        <span class="w-2 h-2 bg-electric rounded-full animate-pulse"></span> <span class="text-sm text-gray-400 tracking-wide">NOW ACCEPTING NEW TALENT</span>
+       </div>
+       <h1 id="heroHeadline" class="font-display text-6xl md:text-8xl lg:text-9xl tracking-tight mb-6 glow-text">WHERE HITS<br><span class="text-electric">ARE MADE</span></h1>
+       <p id="heroSubheadline" class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-10 font-light">Premier music agency for artists, DJs, and producers. Specializing in A&amp;R, publicity, and artist development. We don't follow trends—we create them.</p>
+       <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="navigateTo('contact')" class="btn-electric bg-electric text-dark font-semibold px-8 py-4 rounded-lg text-lg tracking-wide hover:bg-electric-dark pulse-glow"> BOOK NOW </button> <button onclick="navigateTo('roster')" class="border border-white/20 font-semibold px-8 py-4 rounded-lg text-lg tracking-wide hover:bg-white/5 transition-colors"> VIEW ROSTER </button> <button onclick="navigateTo('roster')" class="border border-electric/50 text-electric font-semibold px-8 py-4 rounded-lg text-lg tracking-wide hover:bg-electric/10 transition-colors"> ARTIST LOGIN </button>
+       </div>
+      </div><!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+       <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+       </svg>
+      </div>
+     </section><!-- Stats Section -->
+     <section class="py-20 border-y border-white/5 bg-dark-surface">
+      <div class="max-w-7xl mx-auto px-6">
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+         <div class="font-display text-5xl md:text-6xl text-electric mb-2">
+          10+
+         </div>
+         <div class="text-gray-400 text-sm uppercase tracking-wide">
+          Artists Signed
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="font-display text-5xl md:text-6xl text-electric mb-2">
+          5
+         </div>
+         <div class="text-gray-400 text-sm uppercase tracking-wide">
+          Years Experience
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="font-display text-5xl md:text-6xl text-electric mb-2">
+          100%
+         </div>
+         <div class="text-gray-400 text-sm uppercase tracking-wide">
+          Client Retention
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="font-display text-5xl md:text-6xl text-electric mb-2">
+          10+
+         </div>
+         <div class="text-gray-400 text-sm uppercase tracking-wide">
+          Projects Completed
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Quick Services Preview -->
+     <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+       <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
+        <div>
+         <h2 class="font-display text-4xl md:text-5xl mb-4">WHAT WE DO</h2>
+         <p class="text-gray-400 max-w-xl">Full-service artist development and music industry solutions for serious talent.</p>
+        </div><button onclick="navigateTo('services')" class="text-electric font-medium flex items-center gap-2 hover:gap-4 transition-all"> VIEW ALL SERVICES 
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></button>
+       </div>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-dark-card p-8 rounded-2xl card-hover gradient-border">
+         <div class="service-icon bg-electric/10 rounded-xl mb-6">
+          <svg class="w-8 h-8 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl mb-3">A&amp;R</h3>
+         <p class="text-gray-400 text-sm leading-relaxed">Discovering and developing the next generation of chart-topping artists.</p>
+        </div>
+        <div class="bg-dark-card p-8 rounded-2xl card-hover gradient-border">
+         <div class="service-icon bg-electric/10 rounded-xl mb-6">
+          <svg class="w-8 h-8 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl mb-3">PUBLICITY</h3>
+         <p class="text-gray-400 text-sm leading-relaxed">Strategic media campaigns that put your music in the spotlight.</p>
+        </div>
+        <div class="bg-dark-card p-8 rounded-2xl card-hover gradient-border">
+         <div class="service-icon bg-electric/10 rounded-xl mb-6">
+          <svg class="w-8 h-8 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+         </div>
+         <h3 class="font-display text-2xl mb-3">MANAGEMENT</h3>
+         <p class="text-gray-400 text-sm leading-relaxed">360° career guidance from industry veterans who've been there.</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- SERVICES PAGE -->
+    <div id="page-services" class="page">
+     <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+       <div class="text-center mb-16">
+        <span class="text-electric text-sm font-medium tracking-widest uppercase">What We Offer</span>
+        <h1 id="servicesTitle" class="font-display text-5xl md:text-7xl mt-4 mb-6">OUR SERVICES</h1>
+        <p class="text-gray-400 text-xl max-w-2xl mx-auto">Comprehensive solutions for artists ready to dominate the industry.</p>
+       </div><!-- A&R Service -->
+       <div class="grid lg:grid-cols-2 gap-12 items-center mb-24">
+        <div>
+         <div class="inline-flex items-center gap-2 text-electric text-sm font-medium tracking-widest uppercase mb-4">
+          <span class="w-8 h-px bg-electric"></span> 01
+         </div>
+         <h2 class="font-display text-4xl md:text-5xl mb-6">A&amp;R SERVICES</h2>
+         <p class="text-gray-400 text-lg mb-6 leading-relaxed">Our A&amp;R team has an ear for the extraordinary. We scout, sign, and develop artists with the potential to reshape the sonic landscape. From demo review to deal negotiation, we're your gateway to major label partnerships.</p>
+         <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Talent Scouting &amp; Evaluation</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Demo Review &amp; Feedback</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Label Partnership Facilitation</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Contract Negotiation Support</li>
+         </ul>
+        </div>
+        <div class="bg-dark-card rounded-3xl p-8 gradient-border">
+         <div class="aspect-video bg-gradient-to-br from-electric/20 to-transparent rounded-2xl flex items-center justify-center">
+          <svg class="w-24 h-24 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+         </div>
+        </div>
+       </div><!-- Publicity Service -->
+       <div class="grid lg:grid-cols-2 gap-12 items-center mb-24">
+        <div class="order-2 lg:order-1 bg-dark-card rounded-3xl p-8 gradient-border">
+         <div class="aspect-video bg-gradient-to-br from-electric/20 to-transparent rounded-2xl flex items-center justify-center">
+          <svg class="w-24 h-24 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
+         </div>
+        </div>
+        <div class="order-1 lg:order-2">
+         <div class="inline-flex items-center gap-2 text-electric text-sm font-medium tracking-widest uppercase mb-4">
+          <span class="w-8 h-px bg-electric"></span> 02
+         </div>
+         <h2 class="font-display text-4xl md:text-5xl mb-6">MUSIC PUBLICITY</h2>
+         <p class="text-gray-400 text-lg mb-6 leading-relaxed">Cut through the noise with strategic PR campaigns designed for the modern music landscape. We leverage our media relationships and digital expertise to amplify your story across all platforms.</p>
+         <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Press Release Distribution</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Media Interview Placement</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Playlist Pitching</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Social Media Strategy</li>
+         </ul>
+        </div>
+       </div><!-- Management Service -->
+       <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+         <div class="inline-flex items-center gap-2 text-electric text-sm font-medium tracking-widest uppercase mb-4">
+          <span class="w-8 h-px bg-electric"></span> 03
+         </div>
+         <h2 class="font-display text-4xl md:text-5xl mb-6">ARTIST MANAGEMENT</h2>
+         <p class="text-gray-400 text-lg mb-6 leading-relaxed">Your career deserves more than guidance—it deserves a dedicated team. Our management division provides comprehensive 360° support, from day-to-day operations to long-term strategic planning.</p>
+         <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Career Strategy Development</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Tour &amp; Live Performance Booking</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Brand Partnership Negotiation</li>
+          <li class="flex items-center gap-3 text-gray-300">
+           <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+           </svg> Financial Planning &amp; Royalty Management</li>
+         </ul>
+        </div>
+        <div class="bg-dark-card rounded-3xl p-8 gradient-border">
+         <div class="aspect-video bg-gradient-to-br from-electric/20 to-transparent rounded-2xl flex items-center justify-center">
+          <svg class="w-24 h-24 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- CTA Section -->
+     <section class="py-20 bg-dark-surface">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+       <h2 class="font-display text-4xl md:text-5xl mb-6">READY TO LEVEL UP?</h2>
+       <p class="text-gray-400 text-xl mb-10">Let's discuss how we can take your career to the next level.</p><button onclick="navigateTo('contact')" class="btn-electric bg-electric text-dark font-semibold px-10 py-4 rounded-lg text-lg tracking-wide hover:bg-electric-dark"> GET IN TOUCH </button>
+      </div>
+     </section>
+    </div><!-- ROSTER PAGE -->
+    <div id="page-roster" class="page">
+     <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+       <div class="text-center mb-16">
+        <span class="text-electric text-sm font-medium tracking-widest uppercase">Join The Movement</span>
+        <h1 id="rosterTitle" class="font-display text-5xl md:text-7xl mt-4 mb-6">THE ROSTER</h1>
+        <p class="text-gray-400 text-xl max-w-2xl mx-auto">We're building a roster of the most talented emerging artists in Africa. If you have what it takes, we want to hear from you.</p>
+       </div><!-- Current Roster Stats -->
+       <div class="bg-dark-card rounded-2xl p-8 md:p-12 gradient-border mb-16">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+         <div>
+          <h2 class="font-display text-3xl md:text-4xl mb-6">CURRENT ROSTER</h2>
+          <p class="text-gray-400 text-lg mb-8 leading-relaxed">We're actively signing emerging talent. Our current roster features 10+ exceptional artists across multiple genres, specializing in Electronic, Afrotech, Afrohouse, EDM, Amapiano, and Gqom. Each artist brings their unique sound and vision to the movement.</p>
+          <ul class="space-y-4">
+           <li class="flex items-center gap-3 text-gray-300">
+            <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg> Personalized career development</li>
+           <li class="flex items-center gap-3 text-gray-300">
+            <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg> Strategic marketing &amp; PR campaigns</li>
+           <li class="flex items-center gap-3 text-gray-300">
+            <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg> Access to industry connections</li>
+           <li class="flex items-center gap-3 text-gray-300">
+            <svg class="w-5 h-5 text-electric flex-shrink-0" fill="currentColor" viewbox="0 0 20 20">
+             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg> 360° management support</li>
+          </ul>
+         </div>
+         <div class="bg-gradient-to-br from-electric/20 to-transparent rounded-2xl p-12 flex items-center justify-center">
+          <div class="text-center">
+           <div class="font-display text-7xl text-electric mb-4">
+            10+
+           </div>
+           <div class="text-gray-300 text-lg">
+            Artists Currently Signed
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- How to Join Section -->
+       <div class="mb-16">
+        <h2 class="font-display text-3xl md:text-4xl mb-10 text-center">HOW TO JOIN</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+         <div class="bg-dark-card rounded-2xl p-8 gradient-border card-hover">
+          <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center mb-6">
+           <span class="font-display text-2xl text-electric">01</span>
+          </div>
+          <h3 class="font-display text-xl mb-3">SUBMIT YOUR DEMO</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Send us your best work. We listen to every submission and look for artists with a unique sound and strong vision.</p>
+         </div>
+         <div class="bg-dark-card rounded-2xl p-8 gradient-border card-hover">
+          <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center mb-6">
+           <span class="font-display text-2xl text-electric">02</span>
+          </div>
+          <h3 class="font-display text-xl mb-3">ARTIST REVIEW</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Our A&amp;R team reviews your submission and provides detailed feedback. We consider musicality, market potential, and artist development fit.</p>
+         </div>
+         <div class="bg-dark-card rounded-2xl p-8 gradient-border card-hover">
+          <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center mb-6">
+           <span class="font-display text-2xl text-electric">03</span>
+          </div>
+          <h3 class="font-display text-xl mb-3">SIGN &amp; DEVELOP</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">If selected, we'll sign you to Thee Labb and begin your journey toward industry success with full management support.</p>
+         </div>
+       </div><!-- Artist Login Section -->
+       <div class="mb-16">
+        <h2 class="font-display text-3xl md:text-4xl mb-10 text-center">ARTIST LOGIN</h2>
+        <div class="max-w-md mx-auto bg-dark-card rounded-2xl p-8 gradient-border">
+         <p class="text-gray-400 text-center mb-6">Access your artist dashboard to manage your profile, upload music, and track your progress.</p>
+         <form id="artistLoginForm" onsubmit="handleArtistLogin(event)">
+          <div class="mb-4">
+           <label for="artistEmail" class="block text-sm font-medium mb-2">Email</label>
+           <input type="email" id="artistEmail" name="email" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="your@email.com">
+          </div>
+          <div class="mb-6">
+           <label for="artistPassword" class="block text-sm font-medium mb-2">Password</label>
+           <input type="password" id="artistPassword" name="password" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="Your password">
+          </div>
+          <button type="submit" class="w-full btn-electric bg-electric text-dark font-semibold py-3 rounded-lg text-lg tracking-wide hover:bg-electric-dark"> LOGIN </button>
+         </form>
+         <div id="loginMessage" class="mt-4 text-center text-sm hidden"></div>
+         <p class="text-center text-gray-500 text-sm mt-4">Don't have an account? <a href="#" onclick="navigateTo('contact')" class="text-electric hover:underline">Apply to join</a></p>
+        </div>
+       </div><!-- User Registration Section -->
+       <div class="mb-16">
+        <h2 class="font-display text-3xl md:text-4xl mb-10 text-center">JOIN THEE LABB</h2>
+        <div class="max-w-md mx-auto bg-dark-card rounded-2xl p-8 gradient-border">
+         <p class="text-gray-400 text-center mb-6">Create your account to start your journey as a Thee Labb artist. Submit your demo and get discovered.</p>
+         <form id="userRegistrationForm" onsubmit="handleUserRegistration(event)">
+          <div class="mb-4">
+           <label for="userFirstName" class="block text-sm font-medium mb-2">First Name</label>
+           <input type="text" id="userFirstName" name="firstName" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="Your first name">
+          </div>
+          <div class="mb-4">
+           <label for="userLastName" class="block text-sm font-medium mb-2">Last Name</label>
+           <input type="text" id="userLastName" name="lastName" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="Your last name">
+          </div>
+          <div class="mb-4">
+           <label for="userEmail" class="block text-sm font-medium mb-2">Email</label>
+           <input type="email" id="userEmail" name="email" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="your@email.com">
+          </div>
+          <div class="mb-4">
+           <label for="userPassword" class="block text-sm font-medium mb-2">Password</label>
+           <input type="password" id="userPassword" name="password" required minlength="6" class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="Create a password">
+          </div>
+          <div class="mb-4">
+           <label for="userGenre" class="block text-sm font-medium mb-2">Primary Genre</label>
+           <select id="userGenre" name="genre" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white transition-all">
+            <option value="" disabled selected>Select your genre</option>
+            <option value="ELECTRONIC">Electronic</option>
+            <option value="AFROTECH">Afrotech</option>
+            <option value="AFROHOUSE">Afrohouse</option>
+            <option value="EDM">EDM</option>
+            <option value="AMAPIANO">Amapiano</option>
+            <option value="GQOM">Gqom</option>
+           </select>
+          </div>
+          <div class="mb-6">
+           <label for="userBio" class="block text-sm font-medium mb-2">Short Bio</label>
+           <textarea id="userBio" name="bio" rows="3" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all resize-none" placeholder="Tell us about yourself and your music..."></textarea>
+          </div>
+          <button type="submit" class="w-full btn-electric bg-electric text-dark font-semibold py-3 rounded-lg text-lg tracking-wide hover:bg-electric-dark"> CREATE ACCOUNT </button>
+         </form>
+         <div id="registrationMessage" class="mt-4 text-center text-sm hidden"></div>
+         <p class="text-center text-gray-500 text-sm mt-4">Already have an account? <a href="#artistLogin" onclick="scrollToArtistLogin()" class="text-electric hover:underline">Login here</a></p>
+        </div>
+       </div><!-- Join Roster CTA -->
+       <div class="text-center">
+        <div class="inline-block bg-dark-card rounded-2xl p-8 md:p-12 gradient-border">
+         <h3 class="font-display text-3xl md:text-4xl mb-4">READY TO MAKE YOUR MARK?</h3>
+         <p class="text-gray-400 mb-6 max-w-md mx-auto">Submit your demo below and join the next generation of African artists shaping the future of music.</p><button onclick="navigateTo('contact')" class="btn-electric bg-electric text-dark font-semibold px-8 py-3 rounded-lg tracking-wide hover:bg-electric-dark"> SUBMIT DEMO </button>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div><!-- CONTACT PAGE -->
+    <div id="page-contact" class="page">
+     <section class="py-20 bg-dark">
+      <div class="max-w-7xl mx-auto px-6">
+       <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <!-- Contact Info -->
+        <div>
+         <span class="text-electric text-sm font-medium tracking-widest uppercase">Get In Touch</span>
+         <h1 id="contactTitle" class="font-display text-5xl md:text-6xl mt-4 mb-6">LET'S TALK</h1>
+         <p class="text-gray-400 text-lg mb-10 leading-relaxed">Whether you're an artist looking for representation, a label seeking partnerships, or a brand interested in collaboration—we want to hear from you.</p>
+         <div class="space-y-6 mb-10">
+          <div class="flex items-center gap-4">
+           <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+           </div>
+           <div>
+            <div class="text-sm text-gray-400">
+             Email
+            </div>
+            <div class="font-medium">
+             bookings.theelabb@gmail.com
+            </div>
+           </div>
+          </div>
+          <div class="flex items-center gap-4">
+           <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+           </div>
+           <div>
+            <div class="text-sm text-gray-400">
+             Headquarters
+            </div>
+            <div class="font-medium">
+             Nairobi, Kenya
+            </div>
+           </div>
+          </div>
+          <div class="flex items-center gap-4">
+           <div class="w-12 h-12 bg-electric/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-electric" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+           </div>
+           <div>
+            <div class="text-sm text-gray-400">
+             Response Time
+            </div>
+            <div class="font-medium">
+             Within 48 Hours
+            </div>
+           </div>
+          </div>
+         </div><!-- Social Links -->
+         <div>
+          <div class="text-sm text-gray-400 mb-4">
+           Follow Us
+          </div>
+          <div class="flex gap-3">
+           <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-electric/10 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg></a> <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-electric/10 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+            </svg></a> <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-electric/10 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+            </svg></a> <a href="#" class="w-10 h-10 bg-dark-card rounded-lg flex items-center justify-center hover:bg-electric/10 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+            </svg></a>
+          </div>
+         </div>
+        </div><!-- Contact Form -->
+        <div class="bg-dark-card rounded-3xl p-8 md:p-10 gradient-border">
+         <form id="contactForm" onsubmit="handleFormSubmit(event)">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+           <div>
+            <label for="firstName" class="block text-sm font-medium mb-2">First Name</label> <input type="text" id="firstName" name="firstName" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="John">
+           </div>
+           <div>
+            <label for="lastName" class="block text-sm font-medium mb-2">Last Name</label> <input type="text" id="lastName" name="lastName" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="Doe">
+           </div>
+          </div>
+          <div class="mb-6">
+           <label for="email" class="block text-sm font-medium mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="john@example.com">
+          </div>
+          <div class="mb-6">
+           <label for="inquiryType" class="block text-sm font-medium mb-2">Inquiry Type</label> <select id="inquiryType" name="inquiryType" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white transition-all"> <option value="" disabled selected>Select an option</option> <option value="artist">Artist Representation</option> <option value="label">Label Partnership</option> <option value="brand">Brand Collaboration</option> <option value="press">Press Inquiry</option> <option value="demo">Demo Submission</option> <option value="other">Other</option> </select>
+          </div>
+          <div class="mb-6">
+           <label for="message" class="block text-sm font-medium mb-2">Message</label> <textarea id="message" name="message" rows="5" required class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all resize-none" placeholder="Tell us about yourself or your project..."></textarea>
+          </div>
+          <div class="mb-6">
+           <label for="portfolio" class="block text-sm font-medium mb-2">Portfolio/Demo Link <span class="text-gray-500">(Optional)</span></label> <input type="url" id="portfolio" name="portfolio" class="w-full bg-dark border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 transition-all" placeholder="https://soundcloud.com/yourmusic">
+          </div><button type="submit" id="submitBtn" class="w-full btn-electric bg-electric text-dark font-semibold py-4 rounded-lg text-lg tracking-wide hover:bg-electric-dark transition-colors"> SEND MESSAGE </button>
+          <div id="formSuccess" class="hidden mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-center">
+           <svg class="w-6 h-6 mx-auto mb-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+           </svg> Message sent successfully! We'll be in touch within 48 hours.
+          </div>
+         </form>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer class="bg-dark-surface border-t border-white/5 py-12 w-full">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="grid md:grid-cols-3 gap-8 mb-8 pb-8 border-b border-white/5">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-8 h-8 bg-electric rounded-lg flex items-center justify-center">
+         <svg class="w-4 h-4 text-dark" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+         </svg>
+        </div><span class="font-display text-xl tracking-wider">THEE LABB</span>
+       </div>
+       <p class="text-gray-400 text-sm">Premier music agency shaping the future of African music.</p>
+      </div>
+      <div>
+       <div class="text-sm text-gray-400 mb-3 font-medium">
+        CEO
+       </div>
+       <div class="text-white font-medium">
+        Avith Fredrick Mbuya
+       </div>
+       <div class="text-electric text-sm">
+        "Sir Exit" / El Patron
+       </div>
+      </div>
+      <div>
+       <div class="text-sm text-gray-400 mb-3 font-medium">
+        Global Presence
+       </div>
+       <div class="text-white font-medium">
+        Africa • UK • Europe
+       </div>
+       <div class="text-gray-400 text-sm">
+        Nairobi, London, Amsterdam &amp; Beyond
+       </div>
+      </div>
+     </div>
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-gray-500 text-sm">© 2024 Thee Labb. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_headline: 'WHERE HITS<br><span class="text-electric">ARE MADE</span>',
+      hero_subheadline: "Premier music agency specializing in A&R, publicity, and artist development. We don't follow trends—we create them.",
+      services_title: 'OUR SERVICES',
+      roster_title: 'THE ROSTER',
+      contact_title: "LET'S TALK",
+      background_color: '#0A0A0A',
+      surface_color: '#1A1A1A',
+      text_color: '#FFFFFF',
+      primary_color: '#00D4FF',
+      secondary_color: '#141414',
+      font_family: 'Inter',
+      font_size: 16
+    };
+
+    let currentPage = 'home';
+
+    // Navigation function
+    function navigateTo(page) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+      });
+      
+      // Show selected page
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      // Update nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.page === page) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+      currentPage = page;
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Form submission handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const formSuccess = document.getElementById('formSuccess');
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING...';
+      
+      // Simulate form submission
+      setTimeout(() => {
+        submitBtn.textContent = 'SEND MESSAGE';
+        submitBtn.disabled = false;
+        formSuccess.classList.remove('hidden');
+        e.target.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          formSuccess.classList.add('hidden');
+        }, 5000);
+      }, 1500);
+    }
+
+    // Artist login handler
+    function handleArtistLogin(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('artistEmail').value;
+      const password = document.getElementById('artistPassword').value;
+      const messageDiv = document.getElementById('loginMessage');
+      
+      // Simple demo login - in production, this would authenticate against a backend
+      const demoArtists = [
+        { email: 'artist1@theelabb.com', password: 'demo123', name: 'Artist One' },
+        { email: 'dj2@theelabb.com', password: 'demo123', name: 'DJ Two' },
+        { email: 'producer3@theelabb.com', password: 'demo123', name: 'Producer Three' }
+      ];
+      
+      const artist = demoArtists.find(a => a.email === email && a.password === password);
+      
+      if (artist) {
+        // Store login state in localStorage
+        localStorage.setItem('artistLoggedIn', 'true');
+        localStorage.setItem('artistName', artist.name);
+        localStorage.setItem('artistEmail', artist.email);
+        
+        messageDiv.className = 'mt-4 text-center text-sm text-green-400';
+        messageDiv.textContent = `Welcome back, ${artist.name}! Redirecting to dashboard...`;
+        messageDiv.classList.remove('hidden');
+        
+        // Simulate redirect to artist dashboard
+        setTimeout(() => {
+          alert('Artist Dashboard - This would show your profile, music uploads, analytics, etc.');
+          // In a real app, this would navigate to /artist/dashboard
+        }, 2000);
+      } else {
+        messageDiv.className = 'mt-4 text-center text-sm text-red-400';
+        messageDiv.textContent = 'Invalid email or password. Please try again.';
+        messageDiv.classList.remove('hidden');
+      }
+    }
+
+    // User registration handler
+    function handleUserRegistration(e) {
+      e.preventDefault();
+      
+      const firstName = document.getElementById('userFirstName').value;
+      const lastName = document.getElementById('userLastName').value;
+      const email = document.getElementById('userEmail').value;
+      const password = document.getElementById('userPassword').value;
+      const genre = document.getElementById('userGenre').value;
+      const bio = document.getElementById('userBio').value;
+      const messageDiv = document.getElementById('registrationMessage');
+      
+      // Check if user already exists
+      const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+      const userExists = existingUsers.some(user => user.email === email);
+      
+      if (userExists) {
+        messageDiv.className = 'mt-4 text-center text-sm text-red-400';
+        messageDiv.textContent = 'An account with this email already exists.';
+        messageDiv.classList.remove('hidden');
+        return;
+      }
+      
+      // Create new user
+      const newUser = {
+        id: Date.now(),
+        firstName,
+        lastName,
+        email,
+        password, // In production, this would be hashed
+        genre,
+        bio,
+        registeredAt: new Date().toISOString(),
+        status: 'pending' // pending review
+      };
+      
+      existingUsers.push(newUser);
+      localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
+      
+      messageDiv.className = 'mt-4 text-center text-sm text-green-400';
+      messageDiv.textContent = 'Account created successfully! Your application is pending review. We\'ll be in touch soon.';
+      messageDiv.classList.remove('hidden');
+      
+      e.target.reset();
+      
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        messageDiv.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Scroll to artist login
+    function scrollToArtistLogin() {
+      const loginSection = document.querySelector('#page-roster .mb-16');
+      if (loginSection) {
+        loginSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero section
+          const heroHeadline = document.getElementById('heroHeadline');
+          if (heroHeadline) {
+            heroHeadline.innerHTML = config.hero_headline || defaultConfig.hero_headline;
+          }
+          
+          const heroSubheadline = document.getElementById('heroSubheadline');
+          if (heroSubheadline) {
+            heroSubheadline.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+          }
+          
+          // Update services title
+          const servicesTitle = document.getElementById('servicesTitle');
+          if (servicesTitle) {
+            servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+          }
+          
+          // Update roster title
+          const rosterTitle = document.getElementById('rosterTitle');
+          if (rosterTitle) {
+            rosterTitle.textContent = config.roster_title || defaultConfig.roster_title;
+          }
+          
+          // Update contact title
+          const contactTitle = document.getElementById('contactTitle');
+          if (contactTitle) {
+            contactTitle.textContent = config.contact_title || defaultConfig.contact_title;
+          }
+
+          // Apply colors
+          const bgColor = config.background_color || defaultConfig.background_color;
+          const surfaceColor = config.surface_color || defaultConfig.surface_color;
+          const textColor = config.text_color || defaultConfig.text_color;
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+
+          document.body.style.backgroundColor = bgColor;
+          document.body.style.color = textColor;
+
+          // Apply font
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          const baseFontStack = 'Inter, sans-serif';
+          document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+
+          // Apply font size
+          const baseSize = config.font_size || defaultConfig.font_size;
+          document.body.style.fontSize = `${baseSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+          ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+          ['services_title', config.services_title || defaultConfig.services_title],
+          ['roster_title', config.roster_title || defaultConfig.roster_title],
+          ['contact_title', config.contact_title || defaultConfig.contact_title]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d7b170b907bde9f',t:'MTc3MjczNDM1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
